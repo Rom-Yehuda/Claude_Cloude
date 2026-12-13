@@ -1,0 +1,26 @@
+# Media never goes into git: it moves through OneDrive
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.wav
+*.mp3
+*.m4a
+*.aac
+01_raw/*
+02_audio/*
+07_edited/*
+08_exports/*
+!**/.gitkeep
+
+# Models and installed packages are rebuilt by the setup scripts
+models/
+node_modules/
+.hyperframes/
+projects/*/out/
+projects/*/renders/
+
+# Secrets
+rclone.conf
+.env
