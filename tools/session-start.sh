@@ -11,7 +11,11 @@ if [ ! -d projects/remotion-template/node_modules ]; then
 fi
 
 # OneDrive through rclone. The token lives in the environment variable
-# RCLONE_ONEDRIVE_TOKEN (set in the cloud environment settings, never in git).
+# RCLONE_ONEDRIVE_TOKEN_B64 (base64 of the token JSON) or RCLONE_ONEDRIVE_TOKEN
+# (raw JSON), set in the cloud environment settings, never in git.
+if [ -n "${RCLONE_ONEDRIVE_TOKEN_B64:-}" ]; then
+  RCLONE_ONEDRIVE_TOKEN="$(printf '%s' "$RCLONE_ONEDRIVE_TOKEN_B64" | base64 -d)"
+fi
 if [ -n "${RCLONE_ONEDRIVE_TOKEN:-}" ] && command -v rclone >/dev/null; then
   mkdir -p "$HOME/.config/rclone"
   cat > "$HOME/.config/rclone/rclone.conf" <<EOF
