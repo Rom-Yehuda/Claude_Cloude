@@ -40,3 +40,10 @@ File names: `YYYY-MM-DD_topic_v1.mp4`.
 - HyperFrames (`projects/hyperframes-template`): `npm run check`, `npm run render`; use the /hyperframes skill.
 - Remotion (`projects/remotion-template`): `npx remotion render`; recordings go in `public/`, captions with `@remotion/captions`. Free for teams up to 3 people.
 - Previews (`npm run dev`) don't open a browser in the cloud: render to MP4 and push to OneDrive instead.
+
+## Second-hand selling skills (`.claude/skills/negotiator`, `.claude/skills/mp-*`)
+Copied from https://github.com/amichaiai/marketplace-skill (MIT, license in `negotiator/LICENSE`). They help sell used items on Facebook Marketplace and Yad2, in Hebrew.
+- If these skills are not in the skill list, read `.claude/skills/<name>/SKILL.md` and follow it, with `${CLAUDE_SKILL_DIR}` replaced by that skill's absolute folder.
+- In cloud threads the tool keeps its data (products, buyers, private minimum prices) in `/mnt/project-files/marketplace-he`, not on the user's computer: say so when a skill text says "on your computer". Never commit that data: this repository is public.
+- Without Claude in Chrome, ask the user to paste buyer messages and asking prices, or to send screenshots. The user sends and publishes by himself.
+- Attach ad files, calendar files and comparison pages to the reply, since the user can't open paths from a phone.
